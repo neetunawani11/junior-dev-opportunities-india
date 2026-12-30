@@ -1,68 +1,87 @@
 # Junior Developer Opportunities India
 
-A community-maintained directory of junior developer opportunities in India, with official application links and last-checked dates.
+A free, community-maintained directory of junior developer jobs and internships in India. Browse roles, filter by skills and work mode, and apply through official employer pages.
 
-## Why this project exists
- 
-Finding suitable entry-level developer roles takes time. This project brings clearly sourced opportunities into one place so applicants can check requirements and visit the official application page. 
+## Live website
 
-## What we include
+After enabling GitHub Pages, the site is published from the repository root. See [DEPLOYMENT.md](DEPLOYMENT.md) for the one-time setup.
 
-- Internships and junior developer roles relevant to applicants in India.
-- Roles requiring 0–2 years of professional experience.
-- Opportunities with a publicly accessible official job listing.
-- Remote roles whose official listing explicitly allows applicants in India.
+## What this project includes
 
-## What we include
+- A responsive, searchable website for entry-level developer opportunities.
+- Filters for work mode, employment type, experience, and keyword.
+- Official employer application links.
+- A visible freshness warning for listings not checked in the last 30 days.
+- Structured opportunity data in `data/opportunities.json`.
+- A Python data validator and automated GitHub Actions checks.
+- Contributor guidance and a documented data schema.
 
-- On-site or hybrid internships and junior developer roles in India.
-- Junior roles requiring 0–2 years of professional experience.
-- Internships that accept graduates, not only currently enrolled students.
-- Listings without an explicit graduation-year or recent-graduate restriction.
-- Opportunities with a publicly accessible official job listing.
+## Who should use it
 
-## Graduation year and career gaps
+We focus on internships and junior roles relevant to applicants in India, generally requiring 0–2 years of professional experience. Remote roles must explicitly allow applicants in India.
 
-This directory is not limited to recent graduates. We prioritise opportunities without a stated graduation-batch restriction.
+We do not infer graduation-batch eligibility or career-gap acceptance. If a listing does not state a requirement, record **Not specified**.
 
-When a listing does not mention graduation year, record "Not specified" rather than "All batches eligible".
+## Current opportunities
 
-Do not assume career gaps are accepted unless the employer explicitly confirms this. Applicants should check the complete eligibility requirements.
+The website reads from [data/opportunities.json](data/opportunities.json). Each role links to its official employer listing. A last-checked date is a record of review, not a guarantee that a vacancy is still open.
 
+**Important:** Listings older than 30 days are labelled **Recheck needed**. Always confirm current availability, eligibility, location, and application status on the employer's page.
 
-## Opportunities
+## Run locally
 
-Review each official listing for complete eligibility requirements and current availability.
+No framework, package installation, API key, or database is required.
 
-| Company | Role | Location | Experience | Skills | Official listing | Last checked |
-| --- | --- | --- | --- | --- | --- | --- |
-| Allata / IMRIEL | Junior Software Engineer | Vadodara, Gujarat — On-site | 6 months–1 year; graduation year not specified | C#, .NET, REST APIs, Angular/React, TypeScript, SQL, Git | [Official listing](https://jobs.lever.co/Allata/a0eb9210-f90b-4a71-9107-765fb4848001/) | 2026-10-19 |
+```bash
+python -m http.server 8000
+```
 
-## How we check entries
+Open http://localhost:8000.
 
-- Read the official job listing before adding an opportunity.
-- Record requirements as stated; do not guess missing details.
-- Write "Not specified" when a requirement is not provided.
-- Record the date checked using YYYY-MM-DD.
-- Remove closed listings when their status is confirmed.
+## Validate data
 
-A last-checked date records when a contributor reviewed the listing. It does not guarantee that the role remains open or that an applicant is eligible.
+Python 3.11 or newer is recommended.
+
+```bash
+python check_data.py
+python -m pytest
+```
+
+GitHub Actions runs the data validator on pushes and pull requests to `main`.
+
+## Project structure
+
+```text
+.
+├── .github/workflows/validate-data.yml
+├── assets/
+│   ├── app.js
+│   └── styles.css
+├── data/opportunities.json
+├── docs/DATA_SCHEMA.md
+├── tests/test_data.py
+├── check_data.py
+├── index.html
+├── DEPLOYMENT.md
+├── CONTRIBUTING.md
+└── LICENSE
+```
 
 ## Contributing
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before adding or changing a role. Only add genuine opportunities with a direct official application URL. Do not add referral promotions, invented listings, or roles requiring applicants to pay an application fee.
 
-You can help by adding eligible opportunities, correcting information, or reporting closed listings.
+Run the validator before opening a pull request.
 
 ## Roadmap
 
-- [ ] Add the first verified opportunities.
-- [ ] Introduce a structured data file.
-- [ ] Validate required fields and duplicate entries.
-- [ ] Build a searchable website with filters.
+- [x] Structured opportunity data.
+- [x] Searchable responsive website and filters.
+- [x] Data validation and automated checks.
+- [x] Freshness warnings for older listings.
+- [ ] Add more personally verified, currently open opportunities.
+- [ ] Automate a review queue for stale listings without automatically claiming that jobs are open.
 
-## License
+## License and independence
 
-Original project code and documentation are available under the [MIT License](LICENSE).
-
-Linked job listings and company materials remain subject to their owners' rights and terms. This project is independent and is not affiliated with the listed employers.
+Original project code and documentation are available under the [MIT License](LICENSE). Linked job listings and company materials remain subject to their owners' rights and terms. This project is independent and is not affiliated with the listed employers.
