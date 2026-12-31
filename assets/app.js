@@ -35,15 +35,29 @@ function card(item) {
 }
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function escapeAttr(value) { return escapeHtml(value); }
+function sortItems(items) {
+  const sort = $("#sort").value;
+  return [...items].sort((a,b) => {
+    if (sort === "company") return String(a.company || "").localeCompare(String(b.company || ""));
+    if (sort === "title") return String(a.title || "").localeCompare(String(b.title || ""));
+    return String(b.last_checked || "").localeCompare(String(a.last_checked || ""));
+  });
+}
 function render() {
-  const list = state.opportunities.filter(matches);
+  const list = sortItems(state.opportunities.filter(matches));
   $("#opportunity-list").innerHTML = list.map(card).join("");
   $("#empty").hidden = list.length !== 0;
   $("#opportunity-list").hidden = list.length === 0;
   $("#result-count").textContent = `Showing ${list.length} of ${state.opportunities.length} opportunities`;
   $("#total-count").textContent = state.opportunities.length;
 }
-function clearFilters() { $("#search").value = ""; $("#mode").value = ""; $("#type").value = ""; $("#experience").value = ""; render(); }
+function clearFilters() {
+  $("#search").value = "";
+  $("#mode").value = "";
+  $("#type").value = "";
+  $("#experience").value = "";
+  render();
+}
 async function init() {
   $("#year").textContent = new Date().getFullYear();
   try {
@@ -63,6 +77,7 @@ async function init() {
   }
 }
 ["search","mode","type","experience"].forEach(id => $("#"+id).addEventListener(id==="search"?"input":"change",render));
+$("#sort").addEventListener("change",render);
 $("#reset").addEventListener("click",clearFilters);
 $("#empty-reset").addEventListener("click",clearFilters);
 init();
